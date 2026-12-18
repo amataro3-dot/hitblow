@@ -28,8 +28,7 @@ const SAN = n => n + (LANG === 'ja' ? 'さん' : LANG === 'ko' ? '님' : '');
 /* サイトへのリンク(英語・韓国語は /en/ /ko/ のページ) */
 const sitePath = p => (LANG !== 'ja' ? '/' + LANG + p : p);
 
-/* ホームの「日本語 / English / 한국어」。押したら、なまえを覚えてから読みこみ直す */
-const langSwitchHtml = () => `<div class="seg lang">${LANGS.map(l => `<button class="sub ${l === LANG ? 'on' : ''}" data-lang="${l}">${LANG_NAMES[l]}</button>`).join('')}</div>`;
+/* ホームの「日本語 / English / 한국어」(右上のふせん。game.js の home() が出す)。押したら、なまえを覚えてから読みこみ直す */
 function langSwitchInit(saveName) {
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
     const l = b.dataset.lang; if (l === LANG) return;
@@ -143,5 +142,48 @@ const I18N = {
   '{f}フロア・{n}けた': ['Floor {f} · {n} digits', '{f} 플로어 · {n}자리'],
   '試合をやめて退出しますか？(相手の不戦勝になります)': ['Leave the match? (Your opponent wins by forfeit)', '경기를 그만두고 나갈까요? (상대의 부전승이 돼요)'],
   '保存できませんでした。もう一度ためしてね': ['Couldn’t save. Please try again', '저장하지 못했어요. 다시 시도해 주세요'],
-  '送れませんでした。もう一度ためしてね': ['Couldn’t send. Please try again', '보내지 못했어요. 다시 시도해 주세요']
+  '送れませんでした。もう一度ためしてね': ['Couldn’t send. Please try again', '보내지 못했어요. 다시 시도해 주세요'],
+
+  // --- ノート風(2026-12-18)で足した文 ---
+  'ひみつ': ['SECRET', '비밀'],
+  'タップでかくす': ['Tap to hide', '탭해서 숨기기'],
+  'タップで見る': ['Tap to show', '탭해서 보기'],
+  '・観戦中': [' · watching', ' · 관전 중'],
+  '数字を決めよう': ['Pick your number', '숫자를 정해요'],
+  '決めた！': ['Done!', '결정!'],
+  '決めた': ['Done', '결정'],
+  '数字を決めています': ['Choosing numbers', '숫자를 정하는 중'],
+  '▶ あなたの番': ['▶ Your turn', '▶ 당신 차례'],
+  '▶ {n}の番': ['▶ {n}’s turn', '▶ {n}의 차례'],
+  '試合終了': ['Game over', '경기 종료'],
+  'あなたの勝ち！': ['You win!', '당신의 승리!'],
+  '負け…': ['You lose…', '패배…'],
+  '引き分け！': ['Draw!', '무승부!'],
+  '{n}回目で正解！': ['Got it in {n}!', '{n}번 만에 정답!'],
+  '{w}が{n}回目で正解': ['{w} got it in {n}', '{w}, {n}번 만에 정답'],
+  '2人とも{n}回目で正解': ['Both got it in {n}', '둘 다 {n}번 만에 정답'],
+  'ほかのフロアが終わるのを待っています': ['Waiting for the other floors to finish', '다른 플로어가 끝나기를 기다리는 중'],
+  '下のふせんで観戦できます': ['Tap a tab below to watch', '아래 탭으로 관전할 수 있어요'],
+  '{n}の番!!': ['{n}’s turn!!', '{n}의 차례!!'],
+  'あなたは{x}です！': ['You go {x}!', '당신은 {x}이에요!'],
+  '先攻': ['first', '선공'],
+  '後攻': ['second', '후공'],
+  '先攻！': ['First!', '선공!'],
+  '後攻！': ['Second!', '후공!'],
+  'タップで次へ': ['Tap to continue', '탭해서 다음으로'],
+  '終わり': ['Done', '끝'],
+  '対戦中': ['Playing', '대전 중'],
+  '数字決め': ['Choosing', '숫자 정하기'],
+  'メンバー {n}/8': ['Members {n}/8', '멤버 {n}/8'],
+  '2人そろったフロアが同時に始まります。': ['Floors with 2 players start together.', '2명이 모인 플로어가 동시에 시작해요.'],
+  '席に座らなかった人は観戦です': ['Anyone without a seat watches', '자리에 앉지 않은 사람은 관전이에요'],
+  'ひとりで練習・{n}けた': ['Practice · {n} digits', '혼자 연습 · {n}자리'],
+  'ベスト {n}回': ['Best: {n} tries', '최고 기록 {n}회'],
+  '▶ {n}回目': ['▶ Try {n}', '▶ {n}번째'],
+  '見ると、この問題はおしまいです': ['This puzzle ends if you look', '보면 이 문제는 끝나요'],
+  'はい': ['Yes', '네'],
+  'いいえ': ['No', '아니요'],
+  'こうさん…': ['Gave up…', '포기…'],
+  '答えは': ['The answer was', '정답은'],
+  '{n}回コールしました': ['{n} calls made', '{n}번 콜했어요']
 };
